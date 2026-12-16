@@ -3,9 +3,9 @@ POST http://localhost:8080/tarefas
 Content-Type: application/json
 
 {
-"titulo": "Estudar Spring Boot",
-  "descricao": "Terminar o projeto de portfólio",
-  "concluida": false,
+"titulo": "Teste de Validação - Filtro",
+  "descricao": "Filtro de tarefas concluídas e pendentes",
+  "concluida": true,
   "dataCriacao": "2026-12-15T22:00:00"
 }
 
@@ -33,3 +33,12 @@ Content-Type: application/json
   "descricao": "Teste de validação",
   "concluida": false
 }
+### Teste de filtro - listar tarefas concluídas
+### Sem filtro - deve trazer todas
+GET http://localhost:8080/tarefas
+
+### Filtro - só concluídas
+GET http://localhost:8080/tarefas?concluida=true
+
+### Filtro - só pendentes
+GET http://localhost:8080/tarefas?concluida=false

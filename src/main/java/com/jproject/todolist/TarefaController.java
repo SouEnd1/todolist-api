@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
@@ -22,9 +23,15 @@ public class TarefaController {
 
     // Get data from the database with http get request
     @GetMapping
-    public List<Tarefa> listarTarefas() {
+    // Filter tasks by completion status using a query parameter
+    public List<Tarefa> listarTarefas(@RequestParam(required = false) Boolean concluida){
+        if (concluida != null) {
+        return tarefaRepository.findByConcluida(concluida);
+        } else {
         return tarefaRepository.findAll();
-    }
+        }}
+    
+
 
     // Insert data into the database with http post request
     @PostMapping
