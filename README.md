@@ -29,12 +29,14 @@ A aplicação sobe em `http://localhost:8080`.
 
 ## Endpoints
 
-| Método | Endpoint        | Descrição                      |
-|--------|-----------------|---------------------------------|
-| GET    | `/tarefas`      | Lista todas as tarefas          |
-| POST   | `/tarefas`      | Cria uma nova tarefa            |
-| PUT    | `/tarefas/{id}` | Atualiza uma tarefa existente   |
-| DELETE | `/tarefas/{id}` | Remove uma tarefa               |
+| Método | Endpoint        | Descrição                                   |
+|--------|-----------------|---------------------------------------------|
+| GET    | `/tarefas?concluida=true` | Filtra as tarefas prontas         |
+| GET    | `/tarefas?concluida=false`| Filtra as tarefas pendentes       |
+| GET    | `/tarefas`                | Lista todas as tarefas            |
+| POST   | `/tarefas`                | Cria uma nova tarefa              |
+| PUT    | `/tarefas/{id}`           | Atualiza uma tarefa existente     |
+| DELETE | `/tarefas/{id}`           | Remove uma tarefa                 |
 
 ## Exemplo de requisição (criar tarefa)
 
@@ -48,12 +50,8 @@ A aplicação sobe em `http://localhost:8080`.
   "dataCriacao": "2026-12-15T22:00:00"
 }
 ```
-
-## Próximos passos
-
-- Tratamento de erros (ex.: retornar 404 quando a tarefa não existe)
-- Validação de dados de entrada
-- Filtro de tarefas por status (concluída/pendente)
+**Observação:** o campo `titulo` é obrigatório. Tentar criar ou atualizar uma tarefa sem título retorna erro 400.
+Tentar atualizar ou remover uma tarefa com um `id` inexistente retorna erro 404.
 
 ## Autor
 
