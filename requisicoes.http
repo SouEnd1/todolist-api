@@ -1,0 +1,24 @@
+### Criar uma nova tarefa
+POST http://localhost:8080/tarefas
+Content-Type: application/json
+
+{
+"titulo": "Estudar Spring Boot",
+  "descricao": "Terminar o projeto de portfólio",
+  "concluida": false,
+  "dataCriacao": "2026-12-15T22:00:00"
+}
+
+### Atualizar a tarefa com id 1
+PUT http://localhost:8080/tarefas/4
+Content-Type: application/json
+
+{
+  "titulo": "Estudar Spring Boot - revisado",
+  "descricao": "Terminar o projeto e testar tudo",
+  "concluida": true,
+  "dataCriacao": "2026-12-15T22:00:00"
+}
+
+### Apagar a tarefa com id 1
+DELETE http://localhost:8080/tarefas/1
